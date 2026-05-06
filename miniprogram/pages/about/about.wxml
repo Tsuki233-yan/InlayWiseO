@@ -1,0 +1,88 @@
+<view class="container">
+  <!-- 背景艺术水印 -->
+  <image class="bg-pattern-top" src="https://636c-cloud1-3gme9v18ece07fe8-1408024539.tcb.qcloud.la/images/images/PAT-20260224-11.jpg" mode="aspectFit"></image>
+  <image class="bg-pattern-bottom" src="https://636c-cloud1-3gme9v18ece07fe8-1408024539.tcb.qcloud.la/images/images/PAT-20260224-21.jpg" mode="aspectFit"></image>
+
+  <!-- 品牌/团队介绍 -->
+  <view class="section">
+    <view class="section-title">智萃纹愈 · 缘起</view>
+    <view class="team-card card-premium">
+      <view class="brand-title">智萃纹愈</view>
+      <view class="brand-line"></view>
+      <view class="brand-desc">
+        我们致力于将“秀山土家织锦”这一非物质文化遗产与现代审美深度融合。通过轻量化设计，让流传千年的织造艺术走出博物馆，回归当代年轻人的日常生活。
+      </view>
+      <view class="brand-desc">
+        我们与当地织女并肩而行，在传承技艺的同时，守护她们的劳动尊严，共筑可持续的文化共生生态。
+      </view>
+    </view>
+  </view>
+
+  <!-- 使命区块 -->
+  <view class="section">
+    <view class="section-title">智萃纹愈 · 使命</view>
+    <view class="mission-list">
+      <view class="mission-card card-premium">
+        <view class="mission-title">
+          <text class="mission-label">传承</text>
+          <view class="mission-divider"></view>
+        </view>
+        <view class="mission-desc">低价轻量化，人人消费得起的非遗</view>
+      </view>
+      <view class="mission-card card-premium">
+        <view class="mission-title">
+          <text class="mission-label">焕新</text>
+          <view class="mission-divider"></view>
+        </view>
+        <view class="mission-desc">聚焦大学生审美，解决款式老旧痛点</view>
+      </view>
+      <view class="mission-card card-premium">
+        <view class="mission-title">
+          <text class="mission-label">赋能</text>
+          <view class="mission-divider"></view>
+        </view>
+        <view class="mission-desc">助力织锦妇女就业，稳定劳动收入</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联结方式 (包含抖音) -->
+  <view class="section">
+    <view class="section-title">与我们 · 联结</view>
+    
+    <!-- 抖音重点展示卡片 -->
+    <view class="douyin-card card-premium">
+      <view class="douyin-header">
+        <view class="douyin-tag">抖音官方</view>
+        <view class="douyin-name">智萃纹愈 · 非遗探索</view>
+      </view>
+      <image src="https://636c-cloud1-3gme9v18ece07fe8-1408024539.tcb.qcloud.la/images/lxfs/douyin.jpg" mode="widthFix" class="douyin-img"/>
+      <view class="douyin-action">
+        <button class="save-btn" bindtap="saveDouyinImg">保存图片至相册</button>
+      </view>
+      <view class="douyin-tip">保存后在抖音内扫码关注</view>
+    </view>
+
+    <!-- 其他联系渠道 -->
+    <view class="contact-grid">
+      <view class="contact-card card-premium">
+        <view class="contact-icon">邮箱</view>
+        <view class="contact-val">2131844589@qq.com</view>
+      </view>
+      <view class="contact-card card-premium">
+        <view class="contact-icon">视频号</view>
+        <view class="contact-val">土家织锦西兰卡普酱</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商业授权 -->
+  <view class="section">
+    <view class="section-title">商业 · 授权</view>
+    <view class="cooperate-box card-premium">
+      <view class="cooperate-text">
+        我们欢迎各类商业机构、社团组织洽谈纹样授权与跨界联名合作。共同挖掘非遗文化的商业价值，推动传统艺术的现代化表达。
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,103 @@
+.container {
+  padding: 20rpx 40rpx 100rpx;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.no-border {
+  border-bottom: none;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #666;
+  width: 200rpx;
+  flex-shrink: 0;
+}
+
+input, .picker-box {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.placeholder-style {
+  color: #ccc;
+  font-size: 26rpx;
+}
+
+.picker-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.arrow-down {
+  font-size: 20rpx;
+  color: #c4a06f; /* 金色 */
+}
+
+.radio-group {
+  display: flex;
+  flex: 1;
+}
+
+.radio-label {
+  font-size: 28rpx;
+  margin-right: 40rpx;
+  display: flex;
+  align-items: center;
+}
+
+/* 缩小单选框 */
+radio {
+  transform: scale(0.8);
+}
+
+.textarea-item {
+  flex-direction: column;
+  align-items: flex-start;
+  border-bottom: none;
+}
+
+.textarea-item .label {
+  margin-bottom: 20rpx;
+}
+
+textarea {
+  width: 100%;
+  min-height: 120rpx;
+  font-size: 28rpx;
+  background: #fdfaf5;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  box-sizing: border-box;
+}
+
+.btn-area {
+  margin-top: 60rpx;
+  padding: 0 40rpx;
+}
+
+.submit-btn {
+  background: #8b262a !important; /* 茜红 */
+  color: #fff !important;
+  font-weight: 500;
+  height: 90rpx;
+  line-height: 90rpx;
+  border-radius: 45rpx;
+  font-size: 32rpx;
+  letter-spacing: 4rpx;
+  box-shadow: 0 10rpx 30rpx rgba(139, 38, 42, 0.2);
+}
+
+/* 调整卡片边距，使表单更紧凑 */
+.card-premium {
+  padding: 10rpx 30rpx;
+}

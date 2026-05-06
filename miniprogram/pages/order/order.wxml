@@ -1,0 +1,91 @@
+<view class="container">
+  <!-- 背景艺术纹样 -->
+  <view class="bg-pattern-top"></view>
+
+  <form bindsubmit="submitForm">
+    <!-- 1️⃣ 商品信息 -->
+    <view class="section-title">1. 商品信息（必填）</view>
+    <view class="card-premium">
+      <view class="form-item">
+        <text class="label">产品款式</text>
+        <picker bindchange="bindProductChange" value="{{productIndex}}" range="{{products}}">
+          <view class="picker-box">
+            {{productIndex !== -1 ? products[productIndex] : '请选择款式'}}
+            <text class="arrow-down">▼</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">购买数量</text>
+        <input name="quantity" type="number" placeholder="请输入数量" placeholder-class="placeholder-style" />
+      </view>
+    </view>
+
+    <!-- 2️⃣ 收货信息 -->
+    <view class="section-title">2. 收货信息（必填）</view>
+    <view class="card-premium">
+      <view class="form-item">
+        <text class="label">收件人姓名</text>
+        <input name="receiverName" placeholder="请输入姓名" placeholder-class="placeholder-style" />
+      </view>
+
+      <view class="form-item">
+        <text class="label">联系电话</text>
+        <input name="phone" type="number" maxlength="11" placeholder="请输入电话" placeholder-class="placeholder-style" />
+      </view>
+
+      <view class="form-item">
+        <text class="label">送货地址</text>
+        <input name="address" placeholder="校区 + 楼栋 + 宿舍号" placeholder-class="placeholder-style" />
+      </view>
+
+      <view class="form-item">
+        <text class="label">期望送达时间</text>
+        <input name="deliveryTime" placeholder="例如：本周五下午" placeholder-class="placeholder-style" />
+      </view>
+    </view>
+
+    <!-- 3️⃣ 身份核验 -->
+    <view class="section-title">3. 身份核验（必填）</view>
+    <view class="card-premium">
+      <view class="form-item">
+        <text class="label">身份</text>
+        <radio-group name="identity" bindchange="bindIdentityChange" class="radio-group">
+          <label class="radio-label">
+            <radio value="student" color="#8b262a" /> 学生
+          </label>
+          <label class="radio-label">
+            <radio value="faculty" color="#8b262a" /> 教职工
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="form-item">
+        <text class="label">学号/工号</text>
+        <input name="idNumber" placeholder="请输入学号或工号" placeholder-class="placeholder-style" />
+      </view>
+    </view>
+
+    <!-- 4️⃣ 定制需求 -->
+    <view class="section-title">4. 定制需求（选填）</view>
+    <view class="card-premium">
+      <view class="form-item no-border">
+        <text class="label">是否需要礼品包装</text>
+        <switch name="isGift" color="#8b262a" />
+      </view>
+
+      <view class="form-item textarea-item">
+        <text class="label">备注</text>
+        <textarea name="remarks" placeholder="刻字、贺卡等其他要求" placeholder-class="placeholder-style" auto-height />
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="btn-area">
+      <button class="submit-btn" form-type="submit">确认提交</button>
+    </view>
+  </form>
+
+  <view class="bg-pattern-bottom"></view>
+</view>

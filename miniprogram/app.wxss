@@ -1,0 +1,83 @@
+/**app.wxss**/
+page {
+  background: #fcf9f2; /* 宣纸白背景 */
+  color: #333;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Segoe UI, Arial, Roboto, 'PingFang SC', 'miui', 'Hiragino Sans GB', 'Microsoft Yahei', sans-serif;
+  line-height: 1.6;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  position: relative; /* 确保背景水印能正确定位 */
+  overflow-x: hidden; /* 防止背景超出宽度产生滚动条 */
+  min-height: 100vh;
+} 
+
+/* 全局背景艺术水印 */
+.bg-pattern-top {
+  position: absolute;
+  top: -60rpx;
+  left: -80rpx;
+  width: 500rpx;
+  height: 500rpx;
+  opacity: 0.08;
+  z-index: 0;
+  pointer-events: none;
+  transform: rotate(-15deg);
+}
+
+.bg-pattern-bottom {
+  position: absolute;
+  bottom: 100rpx;
+  right: -150rpx;
+  width: 700rpx;
+  height: 700rpx;
+  opacity: 0.06;
+  z-index: 0;
+  pointer-events: none;
+}
+
+button {
+  background: initial;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+button::after {
+  border: none;
+}
+
+/* 全局标题样式 - 高级感 */
+.section-title {
+  position: relative;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #8b262a; /* 茜红 */
+  margin: 60rpx 0 30rpx 0;
+  padding-left: 30rpx;
+  letter-spacing: 4rpx;
+}
+
+.section-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10%;
+  bottom: 10%;
+  width: 6rpx;
+  background: #c4a06f; /* 古金色装饰线 */
+}
+
+/* 卡片通用样式 */
+.card-premium {
+  background: #fff;
+  border: 1rpx solid #e8e0d0;
+  border-radius: 4rpx; /* 方正更显稳重 */
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.03);
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+}

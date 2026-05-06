@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/patterns/patterns",
+    "pages/products/products",
+    "pages/about/about",
+    "pages/order/order"
+  ],
+  "window": {
+    "backgroundColor": "#fcf9f2",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fcf9f2",
+    "navigationBarTitleText": "非遗美学 · 智萃纹愈",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#666666",
+    "selectedColor": "#8b262a",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/patterns/patterns",
+        "text": "纹样库"
+      },
+      {
+        "pagePath": "pages/products/products",
+        "text": "轻文创"
+      },
+      {
+        "pagePath": "pages/about/about",
+        "text": "联系我们"
+      }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

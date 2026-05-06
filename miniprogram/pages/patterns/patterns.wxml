@@ -1,0 +1,112 @@
+<view class="container">
+  <!-- 背景艺术水印 -->
+  <image class="bg-pattern-top" src="cloud://cloud1-3gme9v18ece07fe8.636c-cloud1-3gme9v18ece07fe8-1408024539/images/images/PAT-20260224-03.jpg" mode="aspectFit"></image>
+  <image class="bg-pattern-bottom" src="cloud://cloud1-3gme9v18ece07fe8.636c-cloud1-3gme9v18ece07fe8-1408024539/images/images/PAT-20260224-12.jpg" mode="aspectFit"></image>
+
+  <!-- 艺术感页眉 -->
+  <view class="page-header">
+    <view class="header-decoration"></view>
+    <view class="header-content">
+      <view class="header-main">织锦纹样库</view>
+      <view class="header-sub">HERITAGE PATTERN ARCHIVE</view>
+    </view>
+    <view class="header-badge">传承</view>
+  </view>
+
+  <!-- 艺术感筛选区 -->
+  <view class="filter-wrapper card-premium">
+    <view class="filter-header-box">
+      <view class="filter-deco-line"></view>
+      <view class="filter-main-title">纹样 · 检阅</view>
+    </view>
+    
+    <view class="filter-shelf">
+      <view class="shelf-item" bindtap="showTypeFilter">
+        <view class="shelf-label">类别</view>
+        <view class="shelf-val">{{selectedType || '全系'}}</view>
+        <view class="shelf-arrow"></view>
+      </view>
+      <view class="shelf-divider"></view>
+      <view class="shelf-item" bindtap="showColorFilter">
+        <view class="shelf-label">色相</view>
+        <view class="shelf-val">{{selectedColor || '全彩'}}</view>
+        <view class="shelf-arrow"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 纹样网格展示 -->
+  <view class="pattern-grid">
+    <block wx:for="{{filteredPatterns}}" wx:key="_id">
+      <view class="pattern-card" bindtap="showPatternDetail" data-pattern="{{item}}">
+        <image wx:if="{{item.image_url}}" class="pattern-img" src="{{item.image_url}}" mode="aspectFill"></image>
+        <view wx:else class="pattern-img" style="background:#eee; text-align:center; line-height:300rpx; color:#999;">图片配置中...</view>
+        <view class="pattern-info">
+          <view class="pattern-name">{{item.name}}</view>
+          <view class="pattern-type">{{item.type}}</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 纹样详情弹窗 -->
+  <view class="modal" wx:if="{{showDetail}}" bindtap="hidePatternDetail">
+    <view class="modal-content" bindtap="catchTap">
+      <view class="modal-header">
+        <text class="modal-title">{{selectedPattern.name}}</text>
+        <text class="close-btn" bindtap="hidePatternDetail">×</text>
+      </view>
+      <view class="modal-body">
+        <image wx:if="{{selectedPattern.image_url}}" class="detail-img" src="{{selectedPattern.image_url}}" mode="aspectFit"></image>
+        <view class="detail-info">
+          <view class="info-item">
+            <text class="info-label">纹样类型：</text>
+            <text class="info-value">{{selectedPattern.type}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">主色：</text>
+            <text class="info-value">{{selectedPattern.colors || '未设置'}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">适用产品：</text>
+            <text class="info-value">{{selectedPattern.recommend}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 类型筛选弹窗 - 艺术化重塑 -->
+  <view class="filter-modal" wx:if="{{showTypeFilter}}" bindtap="hideTypeFilter">
+    <view class="filter-content" bindtap="catchTap">
+      <view class="filter-modal-header">
+        <view class="modal-deco-line"></view>
+        <text class="filter-title">择 · 纹样类别</text>
+        <text class="close-btn" bindtap="hideTypeFilter">×</text>
+      </view>
+      <view class="filter-list">
+        <view class="filter-option {{selectedType === '' ? 'active' : ''}}" bindtap="selectType" data-type="">全部类别</view>
+        <block wx:for="{{patternTypes}}" wx:key="*this">
+          <view class="filter-option {{selectedType === item ? 'active' : ''}}" bindtap="selectType" data-type="{{item}}">{{item}}</view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 颜色筛选弹窗 - 艺术化重塑 -->
+  <view class="filter-modal" wx:if="{{showColorFilter}}" bindtap="hideColorFilter">
+    <view class="filter-content" bindtap="catchTap">
+      <view class="filter-modal-header">
+        <view class="modal-deco-line"></view>
+        <text class="filter-title">择 · 视觉色相</text>
+        <text class="close-btn" bindtap="hideColorFilter">×</text>
+      </view>
+      <view class="filter-list">
+        <view class="filter-option {{selectedColor === '' ? 'active' : ''}}" bindtap="selectColor" data-color="">全部色相</view>
+        <block wx:for="{{patternColors}}" wx:key="*this">
+          <view class="filter-option {{selectedColor === item ? 'active' : ''}}" bindtap="selectColor" data-color="{{item}}">{{item}}</view>
+        </block>
+      </view>
+    </view>
+  </view>
+</view>

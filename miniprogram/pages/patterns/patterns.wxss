@@ -1,0 +1,298 @@
+/* pages/patterns/patterns.wxss */
+.container { padding: 40rpx 30rpx 200rpx 30rpx; background: #fcf9f2; min-height: 100vh; }
+
+/* 艺术感页眉 - 全系通用风格 */
+.page-header {
+  display: flex;
+  align-items: center;
+  padding: 40rpx 30rpx;
+  margin-bottom: 50rpx;
+  background: #fff;
+  border: 1rpx solid #e8e0d0;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.03);
+  position: relative;
+}
+
+.header-decoration {
+  width: 8rpx;
+  height: 60rpx;
+  background: #8b262a;
+  margin-right: 30rpx;
+  position: relative;
+}
+
+.header-decoration::after {
+  content: "";
+  position: absolute;
+  top: 10rpx;
+  left: 15rpx;
+  width: 4rpx;
+  height: 40rpx;
+  background: #c4a06f;
+  opacity: 0.6;
+}
+
+.header-content { flex: 1; }
+.header-main {
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #333;
+  letter-spacing: 4rpx;
+  margin-bottom: 4rpx;
+}
+.header-sub {
+  font-size: 18rpx;
+  color: #999;
+  letter-spacing: 2rpx;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.header-badge {
+  writing-mode: vertical-lr;
+  font-size: 20rpx;
+  color: #8b262a;
+  border: 1rpx solid #8b262a;
+  padding: 8rpx 4rpx;
+  letter-spacing: 4rpx;
+  font-weight: bold;
+  opacity: 0.8;
+}
+
+/* 艺术感筛选区 - 升级版 */
+.filter-wrapper {
+  margin-top: -20rpx;
+  padding: 30rpx 40rpx;
+  background: #fff;
+  border-radius: 4rpx;
+  border: 1rpx solid #e8e0d0;
+  margin-bottom: 50rpx;
+}
+
+.filter-header-box {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.filter-deco-line {
+  width: 40rpx;
+  height: 2rpx;
+  background: #c4a06f;
+  margin-right: 20rpx;
+}
+
+.filter-main-title {
+  font-size: 26rpx;
+  color: #8b262a;
+  font-weight: bold;
+  letter-spacing: 4rpx;
+}
+
+.filter-shelf {
+  display: flex;
+  align-items: center;
+  background: #fdfaf6;
+  border: 1rpx solid #f1ece2;
+  border-radius: 4rpx;
+}
+
+.shelf-item {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.shelf-label {
+  font-size: 18rpx;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 2rpx;
+  margin-bottom: 6rpx;
+}
+
+.shelf-val {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  max-width: 200rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shelf-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: #e8e0d0;
+}
+
+.shelf-item:active {
+  background: rgba(196, 160, 111, 0.05);
+}
+
+/* 网格布局 */
+.pattern-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30rpx;
+}
+
+.pattern-card {
+  background: #fff;
+  border: 1rpx solid #e8e0d0;
+  padding: 12rpx; /* 模拟装裱内衬 */
+  position: relative;
+  box-shadow: 0 8rpx 20rpx rgba(0,0,0,0.03);
+  transition: all 0.3s;
+}
+
+.pattern-img {
+  width: 100%;
+  height: 280rpx;
+  display: block;
+  background: #f9f7f2;
+  border: 1rpx solid #f1ece2; /* 图片内圈细线 */
+  overflow: hidden;
+}
+
+.pattern-img image {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 增加卡片角落装饰感 */
+.pattern-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20rpx;
+  height: 20rpx;
+  border-top: 4rpx solid #8b262a;
+  border-left: 4rpx solid #8b262a;
+}
+
+.pattern-info {
+  padding: 20rpx 10rpx 10rpx 10rpx;
+  text-align: center;
+}
+.pattern-name {
+  font-size: 28rpx; font-weight: bold; color: #333;
+  margin-bottom: 10rpx; letter-spacing: 2rpx;
+}
+
+.pattern-type {
+  font-size: 20rpx; color: #fff;
+  background-color: #c4a06f;
+  padding: 4rpx 16rpx;
+  display: inline-block;
+  letter-spacing: 1rpx;
+}
+
+/* 详情弹窗 */
+.modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(5px);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fcf9f2; width: 85%; max-height: 85vh; border: 2rpx solid #c4a06f;
+}
+
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 30rpx; border-bottom: 1rpx solid #e8e0d0; background: #fff;
+}
+
+.modal-title { font-size: 32rpx; font-weight: bold; color: #8b262a; letter-spacing: 4rpx; }
+.close-btn { font-size: 44rpx; color: #999; }
+.modal-body { padding: 40rpx; }
+.detail-img {
+  width: 100%; height: 450rpx; margin-bottom: 40rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.1); background: #fff;
+}
+
+.detail-info { line-height: 2; }
+.info-item { margin-bottom: 16rpx; display: flex; align-items: flex-start; }
+.info-label { font-weight: bold; font-size: 26rpx; color: #8b262a; width: 140rpx; }
+.info-value { font-size: 26rpx; color: #555; flex: 1; }
+
+/* 筛选详情底部弹窗 - 艺术化重塑 */
+.filter-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  display: flex; justify-content: center; align-items: flex-end;
+  z-index: 2000;
+}
+
+.filter-content {
+  background: #fcf9f2; /* 宣纸白 */
+  width: 100%;
+  max-height: 70vh;
+  border-radius: 40rpx 40rpx 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -10rpx 40rpx rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.filter-modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 40rpx;
+  border-bottom: 1rpx solid #e8e0d0;
+  background: #fff;
+}
+
+.modal-deco-line {
+  width: 6rpx;
+  height: 30rpx;
+  background: #8b262a;
+  margin-right: 20rpx;
+}
+
+.filter-title {
+  flex: 1;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  letter-spacing: 4rpx;
+}
+
+.filter-list {
+  padding: 30rpx;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.filter-option {
+  padding: 30rpx 20rpx;
+  background: #fff;
+  border: 1rpx solid #e8e0d0;
+  font-size: 26rpx;
+  color: #666;
+  text-align: center;
+  transition: all 0.3s;
+  border-radius: 4rpx;
+}
+
+.filter-option.active {
+  background: #8b262a;
+  color: #fff;
+  border-color: #8b262a;
+  box-shadow: 0 6rpx 15rpx rgba(139, 38, 42, 0.3);
+}
+
+.filter-option:active {
+  opacity: 0.8;
+}
+
+.pattern-card:active { transform: scale(0.97); }

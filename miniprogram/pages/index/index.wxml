@@ -1,0 +1,121 @@
+<view class="container">
+  <!-- 背景艺术纹样水印 -->
+  <image class="bg-pattern-top" src="https://636c-cloud1-3gme9v18ece07fe8-1408024539.tcb.qcloud.la/images/images/PAT-20260224-05.jpg" mode="aspectFit"></image>
+  <image class="bg-pattern-bottom" src="https://636c-cloud1-3gme9v18ece07fe8-1408024539.tcb.qcloud.la/images/images/PAT-20260224-01.jpg" mode="aspectFit"></image>
+
+  <!-- 沉浸式艺术轮播区 -->
+  <view class="banner-container">
+    <swiper class="banner" autoplay="true" interval="5000" duration="1000" circular="true">
+      <swiper-item>
+        <image src="https://636c-cloud1-3gme9v18ece07fe8-1408024539.tcb.qcloud.la/images/lbt/lbt1.jpg" mode="aspectFill" class="banner-img"/>
+        <view class="banner-overlay">
+          <view class="banner-content">
+            <view class="banner-text">秀山土家织锦</view>
+            <view class="banner-sub">让非遗回归年轻人的日常生活</view>
+          </view>
+        </view>
+      </swiper-item>
+      <swiper-item>
+        <image src="https://636c-cloud1-3gme9v18ece07fe8-1408024539.tcb.qcloud.la/images/lbt/lbt2.jpg" mode="aspectFill" class="banner-img"/>
+        <view class="banner-overlay">
+          <view class="banner-content">
+            <view class="banner-text">传统纹样</view>
+            <view class="banner-sub">承载千年文化的艺术瑰宝</view>
+          </view>
+        </view>
+      </swiper-item>
+      <swiper-item>
+        <image src="https://636c-cloud1-3gme9v18ece07fe8-1408024539.tcb.qcloud.la/images/lbt/lbt3.jpg" mode="aspectFill" class="banner-img"/>
+        <view class="banner-overlay">
+          <view class="banner-content">
+            <view class="banner-text">轻文创产品</view>
+            <view class="banner-sub">将传统与现代完美融合</view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 文化科普 · 快捷入口 (圆形图标布局) -->
+  <view class="culture-nav">
+    <view class="culture-item" bindtap="showCultureDetail" data-type="history">
+      <view class="culture-circle icon-red">溯</view>
+      <text class="culture-label">千年织梦</text>
+    </view>
+    <view class="culture-item" bindtap="showCultureDetail" data-type="craft">
+      <view class="culture-circle icon-gold">匠</view>
+      <text class="culture-label">指尖造物</text>
+    </view>
+    <view class="culture-item" bindtap="showCultureDetail" data-type="tools">
+      <view class="culture-circle icon-blue">灵</view>
+      <text class="culture-label">木石交响</text>
+    </view>
+    <view class="culture-item" bindtap="showCultureDetail" data-type="literature">
+      <view class="culture-circle icon-dark">辞</view>
+      <text class="culture-label">文心锦绣</text>
+    </view>
+  </view>
+
+  <!-- 艺术分割线 -->
+  <view class="culture-divider">
+    <view class="divider-line"></view>
+    <view class="divider-dot"></view>
+    <view class="divider-line"></view>
+  </view>
+  
+  <!-- 精选纹样 · 艺术长廊 -->
+  <view class="section-header">
+    <text class="section-title">精选纹样 · 艺术长廊</text>
+    <text class="section-more" bindtap="toPatterns">查看全部</text>
+  </view>
+  <scroll-view class="pattern-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
+    <view class="pattern-item" bindtap="toPatterns">
+      <image src="https://636c-cloud1-3gme9v18ece07fe8-1408024539.tcb.qcloud.la/images/images/PAT-20260224-11.jpg" mode="aspectFill" class="pattern-img-mini"/>
+      <text class="pattern-name">万字流水纹</text>
+    </view>
+    <view class="pattern-item" bindtap="toPatterns">
+      <image src="https://636c-cloud1-3gme9v18ece07fe8-1408024539.tcb.qcloud.la/images/images/PAT-20260224-21.jpg" mode="aspectFill" class="pattern-img-mini"/>
+      <text class="pattern-name">四合祥云纹</text>
+    </view>
+    <view class="pattern-item" bindtap="toPatterns">
+      <image src="https://636c-cloud1-3gme9v18ece07fe8-1408024539.tcb.qcloud.la/images/images/PAT-20260224-05.jpg" mode="aspectFill" class="pattern-img-mini"/>
+      <text class="pattern-name">八角攒花纹</text>
+    </view>
+    <view class="pattern-item" bindtap="toPatterns">
+      <image src="https://636c-cloud1-3gme9v18ece07fe8-1408024539.tcb.qcloud.la/images/images/PAT-20260224-15.jpg" mode="aspectFill" class="pattern-img-mini"/>
+      <text class="pattern-name">蝶舞清风纹</text>
+    </view>
+  </scroll-view>
+
+  <!-- 热门文创 · 匠心选物 -->
+  <view class="section-header">
+    <text class="section-title">热门文创 · 匠心选物</text>
+    <text class="section-more" bindtap="toProducts">进入商城</text>
+  </view>
+  <view class="product-preview-grid">
+    <view class="product-mini-card" wx:for="{{popularProducts}}" wx:key="id" bindtap="toProducts">
+      <view class="product-tag" wx:if="{{index === 0}}">热销</view>
+      <view class="product-tag" wx:elif="{{index === 1}}">精选</view>
+      <image src="{{item.image}}" mode="aspectFill" class="product-mini-img"/>
+      <view class="product-mini-info">
+        <text class="product-mini-name">{{item.name}}</text>
+        <text class="product-mini-price">¥{{item.price}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 自定义弹窗 -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal"></view>
+  <view class="modal-container {{showModal ? 'modal-show' : ''}}" wx:if="{{showModal}}">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">{{modalTitle}}</text>
+        <view class="modal-close" bindtap="closeModal">×</view>
+      </view>
+      <view class="modal-body">
+        <text class="modal-text">{{modalContent}}</text>
+      </view>
+      <button class="modal-btn" bindtap="closeModal">我了解了</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,288 @@
+.container { 
+  padding: 0 40rpx 200rpx 40rpx; 
+  background: #fcf9f2; 
+  position: relative; 
+  overflow-x: hidden; 
+}
+
+/* 背景艺术水印 - 极致高级感 (优化版) */
+.bg-pattern-top {
+  position: absolute;
+  top: -60rpx;
+  left: -80rpx;
+  width: 500rpx;
+  height: 500rpx;
+  opacity: 0.08; /* 稍微增加透明度，使其可见但又不抢戏 */
+  z-index: 0;
+  pointer-events: none;
+  transform: rotate(-15deg); /* 增加一点倾斜感，更具艺术张力 */
+}
+
+.bg-pattern-bottom {
+  position: absolute;
+  bottom: 100rpx;
+  right: -150rpx;
+  width: 700rpx;
+  height: 700rpx;
+  opacity: 0.06;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 沉浸式艺术轮播容器 */
+.banner-container {
+  position: relative;
+  z-index: 5;
+  margin: 30rpx 0 20rpx 0;
+  width: 100%;
+}
+
+.banner { 
+  height: 460rpx; 
+  background: #f9f7f2;
+  border-radius: 24rpx; /* 大圆角增加亲和力 */
+  overflow: hidden;
+  box-shadow: 0 20rpx 60rpx rgba(0,0,0,0.1); /* 呼吸感投影 */
+  border: 1rpx solid rgba(196, 160, 111, 0.3); /* 极细古金边，若有若无的质感 */
+}
+
+.banner-img { 
+  width: 100%; 
+  height: 100%; 
+  display: block;
+}
+
+.banner-overlay { 
+  position: absolute; 
+  top: 0; 
+  left: 0; 
+  right: 0; 
+  bottom: 0; 
+  display: flex; 
+  justify-content: flex-start; 
+  align-items: flex-end; /* 文字移到左下角，更有纵深感 */
+  padding: 0 0 40rpx 40rpx;
+  background: linear-gradient(to top, rgba(0,0,0,0.3), transparent); /* 渐变遮罩增强可读性 */
+}
+
+.banner-content { 
+  text-align: left; 
+  color: #fff; 
+  padding: 20rpx 30rpx;
+  background: rgba(139, 38, 42, 0.85); /* 核心茜红质感 */
+  border-left: 8rpx solid #c4a06f; /* 金色侧线 */
+  backdrop-filter: blur(4px);
+  box-shadow: 0 8rpx 20rpx rgba(0,0,0,0.2);
+  border-radius: 4rpx;
+}
+
+.banner-text { 
+  font-size: 36rpx; 
+  font-weight: bold; 
+  color: #fff; 
+  letter-spacing: 4rpx; 
+  margin-bottom: 4rpx; 
+}
+
+.banner-sub { 
+  font-size: 18rpx; 
+  color: rgba(255,255,255,0.8); 
+  letter-spacing: 1rpx; 
+  text-transform: uppercase; 
+}
+
+
+.nav-item:active { opacity: 0.8; transform: translateY(2rpx); }
+
+/* 标题栏增强 */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 60rpx 0 30rpx 0;
+  position: relative;
+  padding-left: 24rpx;
+}
+.section-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 32rpx;
+  background: #8b262a;
+  border-radius: 4rpx;
+}
+.section-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+  letter-spacing: 2rpx;
+}
+.section-more {
+  font-size: 24rpx;
+  color: #999;
+  letter-spacing: 2rpx;
+}
+
+/* 精选纹样 · 横向滑动 */
+.pattern-scroll {
+  white-space: nowrap;
+  width: 100%;
+  margin-bottom: 20rpx;
+}
+.pattern-item {
+  display: inline-block;
+  width: 240rpx;
+  margin-right: 30rpx;
+  text-align: center;
+}
+.pattern-img-mini {
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 8rpx 20rpx rgba(0,0,0,0.1);
+  margin-bottom: 16rpx;
+  display: block;
+}
+.pattern-name {
+  font-size: 24rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+/* 热门文创 · 双列卡片 */
+.product-preview-grid {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.product-mini-card {
+  width: 48%;
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.05);
+  position: relative;
+  margin-bottom: 30rpx;
+}
+.product-tag {
+  position: absolute;
+  top: 20rpx;
+  left: 20rpx;
+  background: #8b262a;
+  color: #fff;
+  font-size: 18rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  z-index: 2;
+}
+.product-mini-img {
+  width: 100%;
+  height: 320rpx;
+}
+.product-mini-info {
+  padding: 20rpx;
+}
+.product-mini-name {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: bold;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 8rpx;
+}
+.product-mini-price {
+  font-size: 28rpx;
+  color: #8b262a;
+  font-weight: bold;
+}
+
+/* 文化科普 · 精致导航 */
+.culture-nav { 
+  display: flex; 
+  justify-content: space-around; 
+  padding: 40rpx 0; 
+  margin: 0 -10rpx 40rpx -10rpx; 
+  background: #fff;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 30rpx rgba(0,0,0,0.02);
+}
+
+.culture-item { 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  width: 25%; 
+}
+
+.culture-circle { 
+  width: 96rpx; 
+  height: 96rpx; 
+  border-radius: 50%; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  color: #fff; 
+  font-size: 36rpx; 
+  font-weight: bold; 
+  margin-bottom: 16rpx;
+  box-shadow: 0 10rpx 20rpx rgba(0,0,0,0.1);
+  transition: all 0.2s;
+}
+
+/* 图标主题色 - 结合非遗元素 */
+.icon-red { background: linear-gradient(135deg, #8b262a, #a63d42); }   /* 茜红 */
+.icon-gold { background: linear-gradient(135deg, #c4a06f, #dcc094); }  /* 古金 */
+.icon-blue { background: linear-gradient(135deg, #2b3e51, #465f79); }  /* 靛蓝 */
+.icon-dark { background: linear-gradient(135deg, #4a4a4a, #6a6a6a); }  /* 墨黑 */
+
+.culture-label { 
+  font-size: 24rpx; 
+  color: #333; 
+  font-weight: 500; 
+  letter-spacing: 1rpx;
+}
+
+.culture-item:active .culture-circle { 
+  transform: scale(0.9); 
+  opacity: 0.9;
+}
+
+/* 艺术分割线 */
+.culture-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20rpx 0 40rpx 0;
+  opacity: 0.5;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1rpx;
+  background: linear-gradient(to right, transparent, #c4a06f, transparent);
+}
+
+.divider-dot {
+  width: 8rpx;
+  height: 8rpx;
+  background: #8b262a;
+  border-radius: 50%;
+  margin: 0 30rpx;
+  transform: rotate(45deg);
+}
+
+/* 自定义弹窗样式 */.modal-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 1000; }
+.modal-container { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80%; z-index: 1001; }
+.modal-content { background: #fcf9f2; border-radius: 20rpx; padding: 40rpx; border: 4rpx solid #8b262a; position: relative; box-shadow: 0 30rpx 80rpx rgba(0,0,0,0.3); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30rpx; border-bottom: 2rpx solid #e8e0d0; padding-bottom: 20rpx; }
+.modal-title { font-size: 34rpx; font-weight: bold; color: #8b262a; }
+.modal-close { font-size: 50rpx; color: #999; padding: 10rpx; }
+.modal-body { margin-bottom: 40rpx; }
+.modal-text { font-size: 28rpx; color: #555; line-height: 1.8; text-align: justify; }
+.modal-btn { background: #8b262a; color: #fff; font-size: 28rpx; border-radius: 40rpx; padding: 20rpx 0; width: 60% !important; border: none; font-weight: normal; }
+.modal-btn:active { opacity: 0.9; }

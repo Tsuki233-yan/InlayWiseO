@@ -1,0 +1,27 @@
+<view class="tab-bar">
+  <view class="tab-bar-border"></view>
+  <view wx:for="{{list}}" wx:key="index" class="tab-bar-item" data-path="{{item.pagePath}}" data-index="{{index}}" bindtap="switchTab">
+    <view class="icon-box">
+      <!-- 首页图标: 极简房檐 -->
+      <svg wx:if="{{index === 0}}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{selected === index ? '#8b262a' : '#999'}}" stroke-width="2">
+        <path d="M3 10l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path>
+      </svg>
+      <!-- 纹样库图标: 菱形 -->
+      <svg wx:if="{{index === 1}}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{selected === index ? '#8b262a' : '#999'}}" stroke-width="2">
+        <path d="M12 2L2 12l10 10 10-10z"></path>
+        <path d="M12 8v8M8 12h8" opacity="0.3"></path>
+      </svg>
+      <!-- 轻文创图标: 购物袋 -->
+      <svg wx:if="{{index === 2}}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{selected === index ? '#8b262a' : '#999'}}" stroke-width="2">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+        <path d="M3 6h18M16 10a4 4 0 01-8 0"></path>
+      </svg>
+      <!-- 联系我们图标: 信封 -->
+      <svg wx:if="{{index === 3}}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{selected === index ? '#8b262a' : '#999'}}" stroke-width="2">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+        <polyline points="22,6 12,13 2,6"></polyline>
+      </svg>
+    </view>
+    <view class="text" style="color: {{selected === index ? '#8b262a' : '#999'}}">{{item.text}}</view>
+  </view>
+</view>
